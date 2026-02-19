@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Explorer (Pilot) | Skill India Digital Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <span class="logo-placeholder">SIDH</span>
+        <h1 class="site-title">Course Explorer <span class="badge">Pilot</span></h1>
+      </div>
+      <nav class="nav">
+        <button type="button" class="nav-btn active" data-tab="chat" aria-pressed="true">Chat</button>
+        <button type="button" class="nav-btn" data-tab="browse" aria-pressed="false">Browse courses</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <section id="chat-panel" class="panel active" role="tabpanel" aria-label="Chat with course assistant">
+      <div class="chat-container">
+        <div id="chat-messages" class="chat-messages">
+          <div class="message bot">
+            <p>Ask me about courses by sector, level, or occupation. I can help you find relevant Skill India qualifications.</p>
+          </div>
+        </div>
+        <form id="chat-form" class="chat-form">
+          <input type="text" id="chat-input" class="chat-input" placeholder="e.g. courses for packaged foods..." autocomplete="off" aria-label="Your message" />
+          <button type="submit" class="chat-send" aria-label="Send">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="browse-panel" class="panel" role="tabpanel" aria-label="Browse courses" hidden>
+      <div class="filters-bar">
+        <select id="filter-sector" class="filter-select" aria-label="Filter by sector">
+          <option value="">All sectors</option>
+        </select>
+        <select id="filter-level" class="filter-select" aria-label="Filter by level">
+          <option value="">All levels</option>
+        </select>
+        <select id="filter-occupation" class="filter-select" aria-label="Filter by occupation">
+          <option value="">All occupations</option>
+        </select>
+        <input type="search" id="filter-q" class="filter-search" placeholder="Search title or description..." aria-label="Search courses" />
+        <button type="button" id="filter-apply" class="btn-primary">Apply</button>
+      </div>
+      <div id="course-list" class="course-list"></div>
+      <div id="course-empty" class="empty-state" hidden>
+        <p>No courses found. Try changing filters or ask in Chat.</p>
+      </div>
+    </section>
+
+    <section id="course-detail" class="panel detail-panel" role="dialog" aria-label="Course detail" hidden>
+      <button type="button" class="back-btn" id="back-to-browse" aria-label="Back to list">← Back</button>
+      <div id="course-detail-content" class="course-detail-content"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Skill India Digital Hub – Course Explorer (Pilot). For course creators.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
